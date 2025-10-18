@@ -8,6 +8,8 @@ const sessionUpdate = {
   type: "session.update",
   session: {
     type: "realtime",
+    output_modalities: ["text", "audio"],
+    model: "gpt-realtime",
     tools: [
       {
         type: "function",
@@ -35,6 +37,21 @@ const sessionUpdate = {
       },
     ],
     tool_choice: "auto",
+    input_audio_format: "pcm16",
+    input_audio_transcription: {
+      // model: "whisper-1"
+      enabled: true,
+      model: "gpt-4o-transcribe",
+      language: "en",
+      prompt: "",
+    },
+    turn_detection: {
+      type: "server_vad",
+      threshold: 0.5,
+      prefix_padding_ms: 300,
+      silence_duration_ms: 500,
+      create_response: true
+    },
   },
 };
 
